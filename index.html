@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кафе на Аллее — Восточная кухня в Калининграде</title>
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5.1.0/index.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/index.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #C75B2A;
+            --primary-dark: #A34920;
+            --accent: #E8A849;
+            --dark: #1A1A1A;
+            --dark-light: #2D2D2D;
+            --cream: #FFF8F0;
+            --cream-dark: #F5EDE0;
+            --text: #333333;
+            --text-light: #777777;
+            --white: #FFFFFF;
+            --gold: #D4A84B;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0.7rem 2rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .nav-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .nav-burger span {
+            width: 28px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        .nav-burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav-burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(26, 26, 26, 0.85) 0%,
+                rgba(26, 26, 26, 0.5) 50%,
+                rgba(199, 91, 42, 0.3) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 2rem;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            border-radius: 50px;
+            animation: fadeInDown 1s ease 0.3s both;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease 0.7s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.9s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 8px 30px rgba(199, 91, 42, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(199, 91, 42, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        .hero-scroll svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--accent);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ABOUT */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+            height: 500px;
+        }
+
+        .about-img-main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 75%;
+            height: 80%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .about-img-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-img-secondary {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 55%;
+            height: 55%;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 6px solid var(--white);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-img-secondary img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-stats {
+            position: absolute;
+            bottom: 30%;
+            left: 60%;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(199, 91, 42, 0.3);
+            z-index: 2;
+        }
+
+        .about-stats .stat-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .about-stats .stat-text {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        .about-text h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .about-text h3 span {
+            color: var(--primary);
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .about-feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .about-feature-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--primary);
+        }
+
+        .about-feature span {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* MENU */
+        .menu {
+            background: var(--cream);
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-cat-btn {
+            padding: 0.7rem 1.8rem;
+            border: 2px solid var(--cream-dark);
+            background: var(--white);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-light);
+        }
+
+        .menu-cat-btn.active,
+        .menu-cat-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .menu-card-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-card:hover .menu-card-img img {
+            transform: scale(1.1);
+        }
+
+        .menu-card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .menu-card-body {
+            padding: 1.5rem;
+        }
+
+        .menu-card-body h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .menu-card-body p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-card-price {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-card-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+
+        /* SPECIALTIES */
+        .specialties {
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .specialties::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(199,91,42,0.15) 0%, transparent 70%);
+        }
+
+        .specialties .section-label {
+            color: var(--accent);
+        }
+
+        .specialties .section-title {
+            color: var(--white);
+        }
+
+        .specialties .section-subtitle {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .specialty-card {
+            background: var(--dark-light);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .specialty-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .specialty-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .specialty-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .specialty-card h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+
+        .specialty-card p {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* REVIEWS */
+        .reviews {
+            background: var(--cream-dark);
+        }
+
+        .reviews-slider {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reviews-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .review-card {
+            min-width: 100%;
+            padding: 0 1rem;
+        }
+
+        .review-card-inner {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            position: relative;
+        }
+
+        .review-quote {
+            position: absolute;
+            top: 2rem;
+            right: 2.5rem;
+            font-size: 5rem;
+            font-family: Georgia, serif;
+            color: var(--cream-dark);
+            line-height: 1;
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-stars svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--accent);
+        }
+
+        .review-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .review-author-info h5 {
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .review-author-info span {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .review-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .review-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--cream-dark);
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .review-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .review-btn:hover svg {
+            stroke: var(--white);
+        }
+
+        .review-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--dark);
+        }
+
+        .review-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .review-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--cream-dark);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .review-dot.active {
+            background: var(--primary);
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        /* HOURS */
+        .hours {
+            background: var(--white);
+        }
+
+        .hours-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hours-info h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .hours-info p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .hours-table {
+            width: 100%;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--cream-dark);
+            align-items: center;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-row .day {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .hours-row .time {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .hours-row.today {
+            background: var(--cream);
+            padding: 1rem;
+            border-radius: 12px;
+            border-bottom: none;
+            margin: 0 -1rem;
+        }
+
+        .hours-row.today .day {
+            color: var(--primary);
+        }
+
+        .hours-row.today .time {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .hours-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hours-status.open {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .hours-status.closed {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .hours-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse-dot 2s infinite;
+        }
+
+        .hours-map {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 450px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .hours-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: var(--dark);
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232,168,73,0.1) 0%, transparent 70%);
+        }
+
+        .contact .section-label {
+            color: var(--accent);
+        }
+
+        .contact .section-title {
+            color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            background: var(--dark-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent);
+        }
+
+        .contact-item h5 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item p {
+            color: rgba(255,255,255,0.5);
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: var(--dark-light);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: var(--white);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            align-self: flex-start;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .footer-social {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--dark-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-social:hover {
+            background: var(--primary);
+        }
+
+        .footer-social svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--white);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--dark);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.4s ease;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-burger {
+                display: flex;
+            }
+
+            .about-grid,
+            .hours-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-images {
+                height: 350px;
+            }
+
+            .specialties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .review-card-inner {
+                padding: 2rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        /* Gallery */
+        .gallery {
+            background: var(--cream);
+            padding: 4rem 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 200px);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 180px);
+            }
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta .btn {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .cta .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+    <a href="#" class="nav-logo">КАФЕ НА <span>АЛЛЕЕ</span></a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about" onclick="closeNav()">О нас</a></li>
+        <li><a href="#menu" onclick="closeNav()">Меню</a></li>
+        <li><a href="#specialties" onclick="closeNav()">Кухня</a></li>
+        <li><a href="#reviews" onclick="closeNav()">Отзывы</a></li>
+        <li><a href="#hours" onclick="closeNav()">Контакты</a></li>
+    </ul>
+    <div class="nav-burger" id="navBurger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg">
+        <img src="https://avatars.mds.yandex.net/get-altay/5476806/2a0000017cd494c80aa4767c097245ddde80/XXXL" alt="Кафе на Аллее">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge">Калининград • Лётная улица</div>
+        <h1>Кафе на <span>Аллее</span></h1>
+        <p>Душевное место с вкуснейшей восточной и среднеазиатской кухней. Свежие продукты, домашняя атмосфера и большие порции по доступным ценам.</p>
+        <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary">Наше меню</a>
+            <a href="#hours" class="btn btn-outline">Как добраться</a>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-images fade-in">
+                <div class="about-img-main">
+                    <img src="https://avatars.mds.yandex.net/get-altay/5476806/2a0000017cd494c80aa4767c097245ddde80/XXXL" alt="Интерьер кафе">
+                </div>
+                <div class="about-img-secondary">
+                    <img src="https://avatars.mds.yandex.net/get-altay/15112342/2a000001950f9573cc040e88f9b71ed56640/XXXL" alt="Блюда кафе">
+                </div>
+                <div class="about-stats">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-text">Постоянных гостей</div>
+                </div>
+            </div>
+            <div class="about-text fade-in">
+                <div class="section-label">О нашем кафе</div>
+                <h3>Место, где готовят <span>с душой</span></h3>
+                <p>Кафе «На Аллее» — это уютное заведение в Калининграде, где подают блюда восточной и среднеазиатской кухни. Мы гордимся нашими большими порциями, свежими продуктами и демократичными ценами.</p>
+                <p>Два зала — уютный тёплый для маленьких компаний и просторный для больших — ждут вас каждый день с 8:00 до 22:00. Также доступен заказ на вынос.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <span>Свежая выпечка</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                        </div>
+                        <span>Дружелюбный персонал</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <span>Два зала</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        </div>
+                        <span>Заказ на вынос</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section class="specialties" id="specialties">
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="section-label">Наша кухня</div>
+            <h2 class="section-title">Восточная кухня в сердце Калининграда</h2>
+            <p class="section-subtitle">Аутентичные рецепты, свежие ингредиенты и щедрые порции — всё, что нужно для идеального обеда</p>
+        </div>
+        <div class="specialties-grid">
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🍲</div>
+                <h4>Лагман</h4>
+                <p>Насыщенный, с мягким мясом и домашней лапшой. Самый вкусный лагман в городе по мнению наших гостей.</p>
+            </div>
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🥟</div>
+                <h4>Манты и Самса</h4>
+                <p>Сочные манты с сочной начинкой и хрустящая самса с курицей или говядиной — наша гордость.</p>
+            </div>
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🍖</div>
+                <h4>Плов</h4>
+                <p>Ароматный плов с нежным мясом, приготовленный по классическому рецепту. Успейте заказать — быстро заканчивается!</p>
+            </div>
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🥙</div>
+                <h4>Шаверма</h4>
+                <p>Лучшая шаверма в Калининграде с фирменным чесночным соусом, сочным мясом и свежими овощами.</p>
+            </div>
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🥗</div>
+                <h4>Салаты</h4>
+                <p>Огромные порции свежих салатов — греческий, овощные и другие. Готовятся из свежайших продуктов.</p>
+            </div>
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🫖</div>
+                <h4>Выпечка и Напитки</h4>
+                <p>Свежая выпечка каждый день, ароматный компот и горячий чай — идеальное дополнение к обеду.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="section-label">Наше меню</div>
+            <h2 class="section-title">Изобильное меню на любой вкус</h2>
+            <p class="section-subtitle">Супы, горячее, салаты, выпечка и напитки — всё готовится свежим каждый день</p>
+        </div>
+        <div class="menu-categories fade-in">
+            <button class="menu-cat-btn active" onclick="filterMenu('all')">Все</button>
+            <button class="menu-cat-btn" onclick="filterMenu('soup')">Супы</button>
+            <button class="menu-cat-btn" onclick="filterMenu('hot')">Горячее</button>
+            <button class="menu-cat-btn" onclick="filterMenu('salad')">Салаты</button>
+            <button class="menu-cat-btn" onclick="filterMenu('pastry')">Выпечка</button>
+            <button class="menu-cat-btn" onclick="filterMenu('fast')">Фастфуд</button>
+        </div>
+        <div class="menu-grid" id="menuGrid">
+            <div class="menu-card fade-in" data-category="hot">
+                <div class="menu-card-img">
+                    <img src="https://avatars.mds.yandex.net/get-altay/5476806/2a0000017cd494c80aa4767c097245ddde80/XXXL" alt="Лагман">
+                    <div class="menu-card-badge">Хит</div>
+                </div>
+                <div class="menu-card-body">
+                    <h4>Лагман</h4>
+                    <p>Традиционный лагман с мягким мясом, овощами и домашней лапшой</p>
+                    <div class="menu-card-footer">
+                        <div class="menu-card-price">от 250 ₽</div>
+                        <div class="menu-card-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A849"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            4.9
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in" data-category="hot">
+                <div class="menu-card-img">
+                    <img src="https://avatars.mds.yandex.net/get-altay/15112342/2a000001950f9573cc040e88f9b71ed56640/XXXL" alt="Плов">
+                    <div class="menu-card-badge">Популярное</div>
+                </div>
+                <div class="menu-card-body">
+                    <h4>Плов</h4>
+                    <p>Ароматный плов с нежным мясом, приготовленный по классическому рецепту</p>
+                    <div class="menu-card-footer">
+                        <div class="menu-card-price">от 220 ₽</div>
+                        <div class="menu-card-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A849"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            4.7
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in" data-category="soup">
+                <div class="menu-card-img">
+                    <img src="https://avatars.mds.yandex.net/get-altay/5476806/2a0000017cd494c80aa4767c097245ddde80/XXXL" alt="Борщ">
+                </div>
+                <div class="menu-card-body">
+                    <h4>Борщ</h4>
+                    <p>Насыщенный борщ с мясом, подаётся со сметаной и свежим хлебом</p>
+                    <div class="menu-card-footer">
+                        <div class="menu-card-price">от 180 ₽</div>
+                        <div class="menu-card-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A849"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            4.8
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in" data-category="fast">
+                <div class="menu-card-img">
+                    <img src="https://avatars.mds.yandex.net/get-altay/15112342/2a000001950f9573cc040e88f9b71ed56640/XXXL" alt="Шаверма">
+                    <div class="menu-card-badge">Лучшее</div>
+                </div>
+                <div class="menu-card-body">
+                    <h4>Шаверма</h4>
+                    <p>Фирменная шаверма с сочным мясом и авторским чесночным соусом</p>
+                    <div class="menu-card-footer">
+                        <div class="menu-card-price">от 180 ₽</div>
+                        <div class="menu-card-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A849"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            4.9
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in" data-category="pastry">
+                <div class="menu-card-img">
+                    <img src="https://avatars.mds.yandex.net/get-altay/5476806/2a0000017cd494c80aa4767c097245ddde80/XXXL" alt="Самса">
+                </div>
+                <div class="menu-card-body">
+                    <h4>Самса</h4>
+                    <p>Хрустящая самса с курицей или говядиной, свежая из печи</p>
+                    <div class="menu-card-footer">
+                        <div class="menu-card-price">от 80 ₽</div>
+                        <div class="menu-card-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A849"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            4.8
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in" data-category="pastry">
+                <div class="menu-card-img">
+                    <img src="https://avatars.mds.yandex.net/get-altay/15112342/2a000001950f9573cc040e88f9b71ed56640/XXXL" alt="Манты">
+                </div>
+                <div class="menu-card-body">
+                    <h4>Манты</h4>
+                    <p>Сочные манты с мясом — пользуются огромным спросом, успейте заказать!</p>
+                    <div class="menu-card-footer">
+                        <div class="menu-card-price">от 200 ₽</div>
+                        <div class="menu-card-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A849"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            4.9
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in" data-category="salad">
+                <div class="menu-card-img">
+                    <img src="https://avatars.mds.yandex.net/get-altay/5476806/2a0000017cd494c80aa4767c097245ddde80/XXXL" alt="Греческий салат">
+                </div>
+                <div class="menu-card-body">
+                    <h4>Греческий салат</h4>
+                    <p>Огромная порция свежего греческого салата с фирменной заправкой</p>
+                    <div class="menu-card-footer">
+                        <div class="menu-card-price">от 200 ₽</div>
+                        <div class="menu-card-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A849"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            4.7
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in" data-category="soup">
+                <div class="menu-card-img">
+                    <img src="https://avatars.mds.yandex.net/get-altay/15112342/2a000001950f9573cc040e88f9b71ed56640/XXXL" alt="Шурпа">
+                </div>
+                <div class="menu-card-body">
+                    <h4>Шурпа</h4>
+                    <p>Наваристая шурпа с крупными кусками мяса и свежими овощами</p>
+                    <div class="menu-card-footer">
+                        <div class="menu-card-price">от 200 ₽</div>
+                        <div class="menu-card-rating">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="#E8A849"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            4.8
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="section-label">Галерея</div>
+            <h2 class="section-title">Загляните к нам</h2>
+        </div>
+        <div class="gallery-grid fade-in">
+            <div class="gallery-item">
+                <img src="https://avatars.mds.yandex.net/get-altay/5476806/2a0000017cd494c80aa4767c097245ddde80/XXXL" alt="Кафе">
+            </div>
+            <div class="gallery-item">
+                <img src="https://avatars.mds.yandex.net/get-altay/15112342/2a000001950f9573cc040e88f9b71ed56640/XXXL" alt="Блюда">
+            </div>
+            <div class="gallery-item">
+                <img src="https://avatars.mds.yandex.net/get-altay/5476806/2a0000017cd494c80aa4767c097245ddde80/XXXL" alt="Интерьер">
+            </div>
+            <div class="gallery-item">
+                <img src="https://avatars.mds.yandex.net/get-altay/15112342/2a000001950f9573cc040e88f9b71ed56640/XXXL" alt="Еда">
+            </div>
+            <div class="gallery-item">
+                <img src="https://avatars.mds.yandex.net/get-altay/5476806/2a0000017cd494c80aa4767c097245ddde80/XXXL" alt="Атмосфера">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="section-label">Отзывы</div>
+            <h2 class="section-title">Что говорят наши гости</h2>
+            <p class="section-subtitle">Более 1000 положительных отзывов от довольных посетителей</p>
+        </div>
+        <div class="reviews-slider fade-in">
+            <div class="reviews-track" id="reviewsTrack">
+                <div class="review-card">
+                    <div class="review-card-inner">
+                        <div class="review-quote">"</div>
+                        <div class="review-stars">
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <div class="review-text">Приятный персонал! Душевное место! Вкусно! Изобильное меню, быстрая подача! Свежие продукты и свежая выпечка! Самое вкусное кафе на районе, рекомендую всем!</div>
+                        <div class="review-author">
+                            <div class="review-avatar">ЕЛ</div>
+                            <div class="review-author-info">
+                                <h5>Евгений Левин</h5>
+                                <span>Дегустатор 5 уровня</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-card-inner">
+                        <div class="review-quote">"</div>
+                        <div class="review-stars">
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <div class="review-text">Останавливались в Калининграде на неделю. Открыли для себя это кафе рядом с домом. Ходили туда обедать каждый день. Супы, лагман, борщ, плов, салат греческий — все очень вкусно и недорого, большие порции. Вежливый персонал.</div>
+                        <div class="review-author">
+                            <div class="review-avatar">ЕМ</div>
+                            <div class="review-author-info">
+                                <h5>Екатерина Мазиева</h5>
+                                <span>Знаток города 2 уровня</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-card-inner">
+                        <div class="review-quote">"</div>
+                        <div class="review-stars">
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <div class="review-text">Это кафе мне очень нравится. Находится на кольце трамвая №5. Очень вкусно готовят, перепробовала весь ассортимент. В обеденное время там много посетителей — это говорит само за себя!</div>
+                        <div class="review-author">
+                            <div class="review-avatar">АБ</div>
+                            <div class="review-author-info">
+                                <h5>Алла Белова</h5>
+                                <span>Дегустатор 3 уровня</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-card-inner">
+                        <div class="review-quote">"</div>
+                        <div class="review-stars">
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <div class="review-text">Самый вкусный лагман в городе! Да и вообще все блюда на высоте! Цены демократичные, порции огромные. Взял греческий салат — дали такую огромную тарелку, что не съесть!</div>
+                        <div class="review-author">
+                            <div class="review-avatar">АБ</div>
+                            <div class="review-author-info">
+                                <h5>Александра Белова</h5>
+                                <span>Знаток города 5 уровня</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-card-inner">
+                        <div class="review-quote">"</div>
+                        <div class="review-stars">
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <div class="review-text">Шаверма с говядиной выше похвал! Лучшая которую пробовали в городе! Персонал приветливый, уютно! Для того чтобы вкусно пообедать самое то!</div>
+                        <div class="review-author">
+                            <div class="review-avatar">FF</div>
+                            <div class="review-author-info">
+                                <h5>FOZONN FOZONN</h5>
+                                <span>Дегустатор 4 уровня</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="review-controls">
+            <button class="review-btn" onclick="prevReview()">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="review-btn" onclick="nextReview()">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+        </div>
+        <div class="review-dots" id="reviewDots"></div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container fade-in">
+        <h2>Заходите к нам на обед!</h2>
+        <p>Свежая еда каждый день, большие порции и приятные цены. Ждём вас с 8:00 до 22:00 на Лётной улице.</p>
+        <a href="#hours" class="btn">Построить маршрут</a>
+    </div>
+</section>
+
+<!-- HOURS & CONTACT -->
+<section class="hours" id="hours">
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="section-label">Контакты</div>
+            <h2 class="section-title">Как нас найти</h2>
+            <p class="section-subtitle">Кафе на Аллее ждёт вас каждый день на Лётной улице в Калининграде</p>
+        </div>
+        <div class="hours-content">
+            <div class="hours-info fade-in">
+                <div class="hours-status open" id="statusBadge">
+                    <div class="hours-status-dot"></div>
+                    <span id="statusText">Открыто</span>
+                </div>
+                <div class="hours-table" id="hoursTable">
+                    <div class="hours-row" data-day="1">
+                        <span class="day">Понедельник</span>
+                        <span class="time">08:00–22:00</span>
+                    </div>
+                    <div class="hours-row" data-day="2">
+                        <span class="day">Вторник</span>
+                        <span class="time">08:00–22:00</span>
+                    </div>
+                    <div class="hours-row" data-day="3">
+                        <span class="day">Среда</span>
+                        <span class="time">08:00–22:00</span>
+                    </div>
+                    <div class="hours-row" data-day="4">
+                        <span class="day">Четверг</span>
+                        <span class="time">08:00–22:00</span>
+                    </div>
+                    <div class="hours-row" data-day="5">
+                        <span class="day">Пятница</span>
+                        <span class="time">08:00–22:00</span>
+                    </div>
+                    <div class="hours-row" data-day="6">
+                        <span class="day">Суббота</span>
+                        <span class="time">08:00–22:00</span>
+                    </div>
+                    <div class="hours-row" data-day="0">
+                        <span class="day">Воскресенье</span>
+                        <span class="time">08:00–22:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hours-map fade-in">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2200!2d20.505!3d54.71!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z0JjQstCw0L3QvdCw0Y8g0L_RgNCw0YHQvdC-LCDQkdC10L3QvdC-0LLQviwg0JrRgNCw0YLQvdCw!5e0!3m2!1sru!2sru!4v1700000000000!5m2!1sru!2sru" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="section-label">Связаться</div>
+            <h2 class="section-title">Напишите нам</h2>
+            <p class="section-subtitle">Есть вопрос или предложение? Мы будем рады вашему сообщению</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info fade-in">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div>
+                        <h5>Адрес</h5>
+                        <p>Калининград, Лётная улица<br>Кафе на Аллее</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div>
+                        <h5>Время работы</h5>
+                        <p>Ежедневно с 08:00 до 22:00<br>Без выходных и перерывов</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <div>
+                        <h5>Телефон</h5>
+                        <p>Уточняйте при посещении<br>или напишите нам</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <input type="text" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Ваше сообщение..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-submit">Отправить сообщение</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">КАФЕ НА <span>АЛЛЕЕ</span></div>
+    <div class="footer-socials">
+        <div class="footer-social">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </div>
+        <div class="footer-social">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <div class="footer-social">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </div>
+    </div>
+    <p>© 2025 Кафе на Аллее. Калининград, Лётная улица. Все права защищены.</p>
+</footer>
+
+<script>
+    // NAV
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.getElementById('navLinks');
+    const navBurger = document.getElementById('navBurger');
+
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    function toggleNav() {
+        navLinks.classList.toggle('open');
+        navBurger.classList.toggle('active');
+    }
+
+    function closeNav() {
+        navLinks.classList.remove('open');
+        navBurger.classList.remove('active');
+    }
+
+    // REVIEWS SLIDER
+    let currentReview = 0;
+    const track = document.getElementById('reviewsTrack');
+    const totalReviews = track.children.length;
+    const dotsContainer = document.getElementById('reviewDots');
+
+    for (let i = 0; i < totalReviews; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'review-dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => goToReview(i);
+        dotsContainer.appendChild(dot);
+    }
+
+    function updateReview() {
+        track.style.transform = `translateX(-${currentReview * 100}%)`;
+        document.querySelectorAll('.review-dot').forEach((d, idx) => {
+            d.classList.toggle('active', idx === currentReview);
+        });
+    }
+
+    function nextReview() {
+        currentReview = (currentReview + 1) % totalReviews;
+        updateReview();
+    }
+
+    function prevReview() {
+        currentReview = (currentReview - 1 + totalReviews) % totalReviews;
+        updateReview();
+    }
+
+    function goToReview(idx) {
+        currentReview = idx;
+        updateReview();
+    }
+
+    // Auto slide
+    setInterval(nextReview, 6000);
+
+    // MENU FILTER
+    function filterMenu(category) {
+        document.querySelectorAll('.menu-cat-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        document.querySelectorAll('.menu-card').forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+                card.style.display = '';
+                setTimeout(() => card.style.opacity = '1', 50);
+            } else {
+                card.style.opacity = '0';
+                setTimeout(() => card.style.display = 'none', 300);
+            }
+        });
+    }
+
+    // HOURS - highlight today
+    function highlightToday() {
+        const today = new Date().getDay();
+        const rows = document.querySelectorAll('.hours-row');
+        rows.forEach(row => {
+            if (parseInt(row.dataset.day) === today) {
+                row.classList.add('today');
+            }
+        });
+
+        const hour = new Date().getHours();
+        const badge = document.getElementById('statusBadge');
+        const text = document.getElementById('statusText');
+        if (hour >= 8 && hour < 22) {
+            badge.className = 'hours-status open';
+            text.textContent = 'Открыто — закроемся в 22:00';
+        } else {
+            badge.className = 'hours-status closed';
+            text.textContent = 'Закрыто — откроемся в 8:00';
+        }
+    }
+    highlightToday();
+
+    // SCROLL ANIMATIONS
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // FORM
+    function handleSubmit(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('button');
+        btn.textContent = '✓ Отправлено!';
+        btn.style.background = '#2E7D32';
+        setTimeout(() => {
+            btn.textContent = 'Отправить сообщение';
+            btn.style.background = '';
+            e.target.reset();
+        }, 3000);
+    }
+
+    // Touch swipe for reviews
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const slider = document.querySelector('.reviews-slider');
+
+    slider.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+
+    slider.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+            if (diff > 0) nextReview();
+            else prevReview();
+        }
+    });
+</script>
+
+</body>
+</html>
+
